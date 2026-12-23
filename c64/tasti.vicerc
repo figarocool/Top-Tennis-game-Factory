@@ -1,0 +1,14 @@
+[C64SC]
+KeySetEnable=1
+KeySet1North=65362
+KeySet1South=65364
+KeySet1West=65361
+KeySet1East=65363
+KeySet1Fire=32
+KeySet2North=65464
+KeySet2South=65458
+KeySet2West=65460
+KeySet2East=65462
+KeySet2Fire=65456
+JoyDevice2=2
+JoyDevice1=3

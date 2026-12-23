@@ -55,7 +55,7 @@ void ball_shot(TBall *b, uint8_t animation)
         if (correction > 20) correction = 20;
         int left_half = x < 209;
         if (upper) {
-            x = s.aim == CROSS ? -116 + 80 * left_half :
+            x = s.aim == CROSS ? 140 + 80 * left_half :
                 s.aim == WIDE ? 200 + 80 * left_half : 165 + 80 * left_half;
         } else {
             x = s.aim == CROSS ? 120 + 95 * left_half :

@@ -80,5 +80,9 @@ int main(void)
     ball_shot(&ball, 24);
     assert(hit == before && ball.dir == 1);
     puts("compatibility: key priority, release timing and stroke targets: OK");
+    /* The near player's cross serve goes to the opposite box (the DOS code adds 8Ch = 140, not -116). */
+    g_h = g_amp = 40; memset(&ball, 0, sizeof ball); ball.dir = 0; ball.h = 35;
+    ball.x = 250; ball_shot(&ball, 29); assert(hit_x == 140);
+    ball.dir = 0; ball.x = 170; ball_shot(&ball, 31); assert(hit_x == 220);
     return 0;
 }

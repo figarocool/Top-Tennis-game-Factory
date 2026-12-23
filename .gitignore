@@ -42,3 +42,14 @@ __pycache__/
 /PROVENANCE.md
 /re/ANALYSIS.md
 /private-reports/
+
+# Commodore 64: build/ holds the cartridge and the converted original data; the first demo stays local
+/c64/build/
+*.crt
+/c64/data-traces/
+/c64/main.s
+/c64/cart.cfg
+/c64/build.sh
+/c64/run.sh
+/c64/tools/trace.c
+/c64/tools/demo.py

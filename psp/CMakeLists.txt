@@ -26,4 +26,4 @@ create_pbp_file(
   BACKGROUND_PATH ${ART}/PIC1.PNG
   PREVIEW_PATH ${ART}/PIC0.PNG
   TITLE "Top Tennis"
-  VERSION 01.04)
+  VERSION 01.05)

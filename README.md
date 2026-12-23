@@ -2,9 +2,10 @@
 
 🇬🇧 English · 🇮🇹 [Italiano](README.it.md)
 
-**Top Tennis** is an unofficial C/SDL2 compatibility engine for Linux, **PS Vita** and **PSP**,
+**Top Tennis** is an unofficial C/SDL2 compatibility engine for Linux, **PS Vita** and **PSP**, with a **Commodore 64** version,
 using files supplied from your own copy of the DOS game Top Tennis (The Game Factory, 1997; John Dolph).
 The project was developed through reverse engineering. Original data is read locally from your own files.
+Version 1.5 adds the [Commodore 64](#commodore-64) and fixes the near player's cross serve, which always went out from the left side.
 Version 1.4 restores the version 1.1 control, shot and physics behaviour. Version 1.3 had different controller and shot behaviour.
 
 ## What you need (important)
@@ -76,7 +77,7 @@ How it works: UDP on port 5757; both machines simulate the same match and swap o
 ends the match for both players. On a PC you may need to open UDP port 5757 in the firewall. For now it is friendly
 one-on-one matches only.
 
-Both players must use the same engine build and compatible original data. Version 1.4 uses network protocol 3; it is incompatible with version 1.3.
+Both players must use the same engine build and compatible original data. Version 1.5 uses network protocol 4; it is incompatible with earlier versions.
 
 ## PS Vita
 
@@ -106,10 +107,23 @@ Download `TopTennis-PSP.zip` from the [Releases](https://github.com/figarocool/T
 Put `EBOOT.PBP` and your **prepared** `TENNIS.DAT` in the same folder, for example `ms0:/PSP/GAME/TopTennis/` (on a Vita, in the PSP
 emulator: `ux0:pspemu/PSP/GAME/TopTennis/`). Controls are the same as on the Vita; there is no touch screen, so in the
 menus the analog stick moves the pointer (cross = click) and names are typed with the on-screen keyboard. The PSP build
-draws straight into the frame buffer. Version 1.4 has been cross-compiled for Vita and PSP and tested on Linux. A physical-console test of this release has not been performed.
+draws straight into the frame buffer. Version 1.5 has been cross-compiled for Vita and PSP and tested on Linux. A physical-console test of this release has not been performed.
 
 Alternatively use your original `TENNIS.EXE` and `TENNIS.DAT` together. Console builds use artwork made for this project
 by default (`TT_PUBLIC=ON`). Private artwork is an explicit local build option, not part of release packages.
+
+## Commodore 64
+
+A 1 MB cartridge (Magic Desk) for PAL machines, rewritten for the C64: friendly match, 12 tournaments, season, training,
+Hall of Fame, replay of the last point, two players. Missing: doubles, network play, saved replays and court scrolling.
+The cartridge contains the original graphics and sounds in converted form, so it is **not distributed**: you build it
+from your own copy.
+
+    sudo apt install cc65 python3-numpy python3-pil
+    python3 c64/make-c64.py game_folder --output toptennis.crt     # the folder with the original EXE and DAT
+
+Then open `toptennis.crt` in VICE (`x64sc -cartcrt toptennis.crt`) or run `c64/play.sh`. Joystick in port 2, second
+player in port 1; more in [c64/LEGGIMI.md](c64/LEGGIMI.md) (Italian). Tested in VICE (PAL), not on a real C64.
 
 ## How it is organised
 
@@ -118,6 +132,7 @@ by default (`TT_PUBLIC=ON`). Private artwork is an explicit local build option, 
 | `src/` | the game: ball physics (`ball.c`), shots (`shot.c`), AI and controls (`ctrl.c`), match (`match.c`), scoring, menus and dialogs, tournament and season (`tournament.c`), replay, Hall of Fame, audio and the OPL2 synthesizer, network play (`net.c`, `netplay.c`) |
 | `vita/` | CMake project for VitaSDK |
 | `psp/` | CMake project for PSPDEV, with the public XMB artwork in `art_public/` |
+| `c64/` | Commodore 64 version: program (C and 6502 assembly), data converters and tests |
 | `tools/` | local DAT preparation, `TENNIS.DAT` extractor, sprite decoder, release audit and DOSBox comparison script |
 | `re/` | technical tools for studying file formats |
 

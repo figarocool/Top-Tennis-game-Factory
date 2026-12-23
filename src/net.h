@@ -7,7 +7,7 @@
 #include <stdint.h>
 
 #define NET_PORT   5757
-#define NET_VER    3
+#define NET_VER    4
 #define NET_DELAY  2                  /* input delay in frames (hides the network latency) */
 
 typedef struct {

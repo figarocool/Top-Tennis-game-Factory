@@ -51,7 +51,7 @@ al repository e non includerlo nei pacchetti del motore.
 - **Output già esistente:** scegli una cartella nuova, per esempio `prepared2/TENNIS.DAT`. Lo script rifiuta la
   sovrascrittura per proteggere i file.
 - **Il gioco richiede ancora l'EXE:** verifica di avere copiato il DAT generato in `prepared`, invece del DAT
-  originale, e di avviare la build 1.4.
+  originale, e di avviare la build 1.5.
 - **Percorso con spazi:** racchiudilo fra virgolette come negli esempi.
 
 Se non vuoi usare Python, puoi mettere **EXE e DAT originali insieme** nella stessa cartella dati. Il motore legge
@@ -79,5 +79,5 @@ python3 tools/prepare_data.py "/path/to/your/original/game" --output "prepared/T
 Back up an existing console DAT before replacing it. Keep the output private: it contains original game data and
 must not be uploaded to Git or distributed with the engine. Missing originals, unsupported layouts and existing
 outputs produce explicit errors. Choose a new output directory if one already exists. If the engine still asks
-for an EXE, check that you copied the prepared DAT and are running version 1.4. Alternatively supply your original
+for an EXE, check that you copied the prepared DAT and are running version 1.5. Alternatively supply your original
 EXE and DAT together; an unprepared original DAT alone is insufficient.

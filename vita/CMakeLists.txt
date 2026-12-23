@@ -14,7 +14,7 @@ include("${VITASDK}/share/vita.cmake" REQUIRED)
 
 set(VITA_APP_NAME "Top Tennis")
 set(VITA_TITLEID  "TOPT00001")
-set(VITA_VERSION  "01.04")
+set(VITA_VERSION  "01.05")
 
 set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -O2 -Wall -Wno-unused-function -std=gnu11 -I${VITASDK}/arm-vita-eabi/include/SDL2")
 
